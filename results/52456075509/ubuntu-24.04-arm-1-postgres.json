@@ -1,0 +1,106 @@
+{
+ "seed": 1,
+ "seconds": 120,
+ "quick": false,
+ "loops": 911,
+ "topo": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "mine": "0,1",
+ "rest": "2,3",
+ "image": "postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8",
+ "cpu": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Neoverse-N2\nModel:                                   0\nThread(s) per core:                      1\nCore(s) per socket:                      4\nSocket(s):                               1\nStepping:                                r0p0\nBogoMIPS:                                2000.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                4 MiB (4 instances)\nL3 cache:                                128 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+ "kernel": "7.0.0-1020-azure",
+ "go": "go version go1.27.5 linux/arm64",
+ "postgres": "postgres (PostgreSQL) 19.0",
+ "rows": [
+  {
+   "kind": "postgres",
+   "limit": 16,
+   "perSecond": 464.404638,
+   "mean": 34.441,
+   "over1s": 0,
+   "cpuMsPerSecond": 1999.4403956966325,
+   "text": "pgbench (19.0)\ntransaction type: /tmp/q.sql\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 16\nnumber of threads: 2\nmaximum number of tries: 1\nduration: 120 s\nnumber of transactions actually processed: 55740\nnumber of failed transactions: 0 (0.000%)\nnumber of transactions above the 1000.0 ms latency limit: 0/55740 (0.000%)\nlatency average = 34.441 ms\nlatency stddev = 8.969 ms\ninitial connection time = 26.045 ms\ntps = 464.404638 (without initial connection time)"
+  },
+  {
+   "kind": "postgres",
+   "limit": 100,
+   "perSecond": 463.366522,
+   "mean": 215.268,
+   "over1s": 0,
+   "cpuMsPerSecond": 1999.5614788837734,
+   "text": "pgbench (19.0)\ntransaction type: /tmp/q.sql\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 100\nnumber of threads: 2\nmaximum number of tries: 1\nduration: 120 s\nnumber of transactions actually processed: 55675\nnumber of failed transactions: 0 (0.000%)\nnumber of transactions above the 1000.0 ms latency limit: 0/55675 (0.000%)\nlatency average = 215.268 ms\nlatency stddev = 53.977 ms\ninitial connection time = 138.805 ms\ntps = 463.366522 (without initial connection time)"
+  },
+  {
+   "kind": "postgres",
+   "limit": 2,
+   "again": true,
+   "perSecond": 475.182379,
+   "mean": 4.209,
+   "over1s": 0,
+   "cpuMsPerSecond": 1984.9051522345783,
+   "text": "pgbench (19.0)\ntransaction type: /tmp/q.sql\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 2\nnumber of threads: 2\nmaximum number of tries: 1\nduration: 120 s\nnumber of transactions actually processed: 57020\nnumber of failed transactions: 0 (0.000%)\nnumber of transactions above the 1000.0 ms latency limit: 0/57020 (0.000%)\nlatency average = 4.209 ms\nlatency stddev = 0.129 ms\ninitial connection time = 5.234 ms\ntps = 475.182379 (without initial connection time)"
+  },
+  {
+   "kind": "postgres",
+   "limit": 1,
+   "perSecond": 237.448286,
+   "mean": 4.211,
+   "over1s": 0,
+   "cpuMsPerSecond": 994.3039186284793,
+   "text": "pgbench (19.0)\ntransaction type: /tmp/q.sql\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 1\nnumber of threads: 1\nmaximum number of tries: 1\nduration: 120 s\nnumber of transactions actually processed: 28494\nnumber of failed transactions: 0 (0.000%)\nnumber of transactions above the 1000.0 ms latency limit: 0/28494 (0.000%)\nlatency average = 4.211 ms\nlatency stddev = 0.096 ms\ninitial connection time = 2.507 ms\ntps = 237.448286 (without initial connection time)"
+  },
+  {
+   "kind": "postgres",
+   "limit": 32,
+   "perSecond": 460.761852,
+   "mean": 69.4,
+   "over1s": 0,
+   "cpuMsPerSecond": 1999.482873148926,
+   "text": "pgbench (19.0)\ntransaction type: /tmp/q.sql\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 32\nnumber of threads: 2\nmaximum number of tries: 1\nduration: 120 s\nnumber of transactions actually processed: 55308\nnumber of failed transactions: 0 (0.000%)\nnumber of transactions above the 1000.0 ms latency limit: 0/55308 (0.000%)\nlatency average = 69.400 ms\nlatency stddev = 17.512 ms\ninitial connection time = 54.064 ms\ntps = 460.761852 (without initial connection time)"
+  },
+  {
+   "kind": "postgres",
+   "limit": 8,
+   "perSecond": 472.138217,
+   "mean": 16.942,
+   "over1s": 0,
+   "cpuMsPerSecond": 1999.4938824803232,
+   "text": "pgbench (19.0)\ntransaction type: /tmp/q.sql\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 8\nnumber of threads: 2\nmaximum number of tries: 1\nduration: 120 s\nnumber of transactions actually processed: 56662\nnumber of failed transactions: 0 (0.000%)\nnumber of transactions above the 1000.0 ms latency limit: 0/56662 (0.000%)\nlatency average = 16.942 ms\nlatency stddev = 3.867 ms\ninitial connection time = 12.875 ms\ntps = 472.138217 (without initial connection time)"
+  },
+  {
+   "kind": "postgres",
+   "limit": 4,
+   "perSecond": 475.03156,
+   "mean": 8.42,
+   "over1s": 0,
+   "cpuMsPerSecond": 1999.5606970603185,
+   "text": "pgbench (19.0)\ntransaction type: /tmp/q.sql\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 4\nnumber of threads: 2\nmaximum number of tries: 1\nduration: 120 s\nnumber of transactions actually processed: 57004\nnumber of failed transactions: 0 (0.000%)\nnumber of transactions above the 1000.0 ms latency limit: 0/57004 (0.000%)\nlatency average = 8.420 ms\nlatency stddev = 1.164 ms\ninitial connection time = 6.245 ms\ntps = 475.031560 (without initial connection time)"
+  },
+  {
+   "kind": "postgres",
+   "limit": 2,
+   "perSecond": 472.740162,
+   "mean": 4.23,
+   "over1s": 0,
+   "cpuMsPerSecond": 1983.7656814887625,
+   "text": "pgbench (19.0)\ntransaction type: /tmp/q.sql\nscaling factor: 1\nquery mode: prepared\nnumber of clients: 2\nnumber of threads: 2\nmaximum number of tries: 1\nduration: 120 s\nnumber of transactions actually processed: 56729\nnumber of failed transactions: 0 (0.000%)\nnumber of transactions above the 1000.0 ms latency limit: 0/56729 (0.000%)\nlatency average = 4.230 ms\nlatency stddev = 0.135 ms\ninitial connection time = 3.878 ms\ntps = 472.740162 (without initial connection time)"
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "seed": 5,
+ "seconds": 120,
+ "quick": false,
+ "loops": 734,
+ "topo": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   0
+  ],
+  [
+   2,
+   1
+  ],
+  [
+   3,
+   1
+  ]
+ ],
+ "mine": "0,2",
+ "rest": "1,3",
+ "image": "postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8",
+ "cpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           48 bits physical, 48 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC 7763 64-Core Processor\nCPU family:                              25\nModel:                                   1\nThread(s) per core:                      2\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                4890.84\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl tsc_reliable nonstop_tsc cpuid extd_apicid aperfmperf tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves user_shstk clzero xsaveerptr rdpru arat npt nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload umip vaes vpclmulqdq rdpid fsrm\nVirtualization:                          AMD-V\nHypervisor vendor:                       Microsoft\nVirtualization type:                     full\nL1d cache:                               64 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                1 MiB (2 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; Retpolines; STIBP disabled; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Vulnerable: No microcode\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+ "kernel": "7.0.0-1020-azure",
+ "go": "go version go1.27.5 linux/amd64",
+ "postgres": "postgres (PostgreSQL) 19.0",
+ "rows": [
+  {
+   "kind": "partner",
+   "limit": 10,
+   "again": true,
+   "cpuMsPerSecond": 7.037091666666667,
+   "jobs": 5928,
+   "maxRssKb": 14000,
+   "mean": 202.3913996479425,
+   "p50": 202.264198,
+   "p95": 204.075906,
+   "p99": 204.466475,
+   "perSecond": 49.4,
+   "within1sPerSecond": 49.4
+  },
+  {
+   "kind": "partner",
+   "limit": 1,
+   "cpuMsPerSecond": 1.204825,
+   "jobs": 597,
+   "maxRssKb": 10800,
+   "mean": 200.9879990653266,
+   "p50": 200.990722,
+   "p95": 201.069717,
+   "p99": 201.115684,
+   "perSecond": 4.975,
+   "within1sPerSecond": 4.975
+  },
+  {
+   "kind": "partner",
+   "limit": 20,
+   "cpuMsPerSecond": 7.6804499999999996,
+   "jobs": 5914,
+   "maxRssKb": 14508,
+   "mean": 405.71238527426425,
+   "p50": 404.807493,
+   "p95": 409.252271,
+   "p99": 409.567424,
+   "perSecond": 49.28333333333333,
+   "within1sPerSecond": 49.28333333333333
+  },
+  {
+   "kind": "partner",
+   "limit": 80,
+   "cpuMsPerSecond": 7.726125,
+   "jobs": 5903,
+   "maxRssKb": 15536,
+   "mean": 1626.1285581285845,
+   "p50": 1630.971762,
+   "p95": 1635.155224,
+   "p99": 1635.834992,
+   "perSecond": 49.19166666666667,
+   "within1sPerSecond": 0
+  },
+  {
+   "kind": "partner",
+   "limit": 10,
+   "cpuMsPerSecond": 7.624183333333333,
+   "jobs": 5916,
+   "maxRssKb": 14128,
+   "mean": 202.82267157150085,
+   "p50": 202.317227,
+   "p95": 204.687846,
+   "p99": 204.921593,
+   "perSecond": 49.3,
+   "within1sPerSecond": 49.3
+  },
+  {
+   "kind": "partner",
+   "limit": 160,
+   "cpuMsPerSecond": 8.191633333333334,
+   "jobs": 5926,
+   "maxRssKb": 19096,
+   "mean": 3239.4345425798115,
+   "p50": 3236.468405,
+   "p95": 3259.484866,
+   "p99": 3272.553126,
+   "perSecond": 49.38333333333333,
+   "within1sPerSecond": 0
+  },
+  {
+   "kind": "partner",
+   "limit": 2,
+   "cpuMsPerSecond": 1.8257083333333335,
+   "jobs": 1192,
+   "maxRssKb": 12848,
+   "mean": 201.40636470385903,
+   "p50": 201.045228,
+   "p95": 202.024156,
+   "p99": 202.098598,
+   "perSecond": 9.933333333333334,
+   "within1sPerSecond": 9.933333333333334
+  },
+  {
+   "kind": "partner",
+   "limit": 40,
+   "cpuMsPerSecond": 7.952274999999999,
+   "jobs": 5909,
+   "maxRssKb": 14640,
+   "mean": 812.090262728552,
+   "p50": 809.628199,
+   "p95": 817.916465,
+   "p99": 818.682003,
+   "perSecond": 49.24166666666667,
+   "within1sPerSecond": 49.24166666666667
+  },
+  {
+   "kind": "partner",
+   "limit": 5,
+   "cpuMsPerSecond": 4.169341666666667,
+   "jobs": 2967,
+   "maxRssKb": 13920,
+   "mean": 202.14122236467824,
+   "p50": 202.165087,
+   "p95": 202.411245,
+   "p99": 202.524207,
+   "perSecond": 24.725,
+   "within1sPerSecond": 24.725
+  }
+ ]
+}

@@ -38,6 +38,22 @@ Each GitHub-hosted runner measures every limit of one kind in a shuffled order: 
 
 The trial (10 seconds per condition, not used as evidence) measured all four kinds on one machine. For the main run each kind got its own machine to shorten the wait. The criteria did not change.
 
+## Results
+
+Run [52456075509](https://github.com/linto-dev-lab/concurrency-limit-benchmark/actions/runs/52456075509), 2026-12-29: 5 x64 and 5 arm64 machines per kind. Raw data and tables are in `results/52456075509/`. **No value was outside criteria A, B and C.** Medians of 10 machines:
+
+| kind | calculated limit | at the calculated limit | about twice | far above |
+| --- | --- | --- | --- | --- |
+| `cpu-fixed` | 19.4 | 20: 198.0/s, 101 ms | 40: 199.0/s, 201 ms | 320: 198.8/s, 1,610 ms |
+| `cpu-varied` | 19.4 | 20: 180.7/s, 111 ms | 40: 198.9/s, 201 ms | 320: 198.7/s, 1,610 ms |
+| `partner` | 10.0 | 10: 49.4/s, 203 ms | 20: 49.5/s, 405 ms | 160: 49.4/s, 3,238 ms |
+| `postgres` | 2.0 | 2: 618/s, 3.2 ms | 4: 617/s, 6.5 ms | 100: 595/s, 168 ms |
+
+- The calculated limit reached 96-100% of the best rate where the waiting time is constant, and 90-92% where it varies (`cpu-varied`). Twice the limit gave the remaining 10% and doubled the time of one job.
+- `cpu-varied`, 20 to 320: 1.09-1.11 times the rate, 14.4-14.7 times the time of one job. At 320, 2.5-5.3% of the jobs finished within 1 second.
+- `postgres`, 2 to 100 connections: 0.91-0.99 times the rate, 50-55 times the time of one query. The rate itself differs between machines (470-921 per second), so only ratios within a machine are used.
+- Repeating a condition on the same machine gave 0.93-1.01 of the first run. The small falls above the calculated limit are not larger than that, so they are not used.
+
 ## What this cannot say
 
 - The amount of CPU time per job hardly changes with the limit here. Where jobs fight over the same rows or locks, more jobs make each one more expensive, and the best limit is lower than the calculated one. See `pg-connection-scaling-benchmark`.

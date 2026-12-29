@@ -1,0 +1,151 @@
+{
+ "seed": 4,
+ "seconds": 120,
+ "quick": false,
+ "loops": 912,
+ "topo": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   2,
+   2
+  ],
+  [
+   3,
+   3
+  ]
+ ],
+ "mine": "0,1",
+ "rest": "2,3",
+ "image": "postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8",
+ "cpu": "Architecture:                            aarch64\nCPU op-mode(s):                          32-bit, 64-bit\nByte Order:                              Little Endian\nCPU(s):                                  4\nOn-line CPU(s) list:                     0-3\nVendor ID:                               ARM\nModel name:                              Neoverse-N2\nModel:                                   0\nThread(s) per core:                      1\nCore(s) per socket:                      4\nSocket(s):                               1\nStepping:                                r0p0\nBogoMIPS:                                2000.00\nFlags:                                   fp asimd evtstrm aes pmull sha1 sha2 crc32 atomics fphp asimdhp cpuid asimdrdm jscvt fcma lrcpc dcpop sha3 sm3 sm4 asimddp sha512 sve asimdfhm uscat ilrcpc flagm sb paca pacg dcpodp sve2 sveaes svebitperm svesha3 svesm4 flagm2 frint svei8mm svebf16 i8mm bf16\nL1d cache:                               256 KiB (4 instances)\nL1i cache:                               256 KiB (4 instances)\nL2 cache:                                4 MiB (4 instances)\nL3 cache:                                128 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0-3\nVulnerability Gather data sampling:      Not affected\nVulnerability Ghostwrite:                Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Old microcode:             Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl\nVulnerability Spectre v1:                Mitigation; __user pointer sanitization\nVulnerability Spectre v2:                Mitigation; CSV2, BHB\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected",
+ "kernel": "7.0.0-1020-azure",
+ "go": "go version go1.27.5 linux/arm64",
+ "postgres": "postgres (PostgreSQL) 19.0",
+ "rows": [
+  {
+   "kind": "partner",
+   "limit": 2,
+   "cpuMsPerSecond": 1.6082166666666666,
+   "jobs": 1194,
+   "maxRssKb": 12528,
+   "mean": 200.94048417001656,
+   "p50": 200.837066,
+   "p95": 201.400998,
+   "p99": 203.423669,
+   "perSecond": 9.95,
+   "within1sPerSecond": 9.95
+  },
+  {
+   "kind": "partner",
+   "limit": 80,
+   "cpuMsPerSecond": 5.9579249999999995,
+   "jobs": 5950,
+   "maxRssKb": 14832,
+   "mean": 1613.625474411932,
+   "p50": 1613.625226,
+   "p95": 1614.148873,
+   "p99": 1614.48601,
+   "perSecond": 49.583333333333336,
+   "within1sPerSecond": 0
+  },
+  {
+   "kind": "partner",
+   "limit": 160,
+   "cpuMsPerSecond": 6.163449999999999,
+   "jobs": 5948,
+   "maxRssKb": 18672,
+   "mean": 3228.03323663887,
+   "p50": 3227.816706,
+   "p95": 3229.859706,
+   "p99": 3234.101634,
+   "perSecond": 49.56666666666667,
+   "within1sPerSecond": 0
+  },
+  {
+   "kind": "partner",
+   "limit": 10,
+   "again": true,
+   "cpuMsPerSecond": 6.357383333333333,
+   "jobs": 5934,
+   "maxRssKb": 13944,
+   "mean": 202.26540267155303,
+   "p50": 201.810776,
+   "p95": 204.026317,
+   "p99": 204.296162,
+   "perSecond": 49.45,
+   "within1sPerSecond": 49.45
+  },
+  {
+   "kind": "partner",
+   "limit": 1,
+   "cpuMsPerSecond": 1.189366666666667,
+   "jobs": 598,
+   "maxRssKb": 10608,
+   "mean": 200.92055544481616,
+   "p50": 200.856269,
+   "p95": 201.425261,
+   "p99": 201.970773,
+   "perSecond": 4.983333333333333,
+   "within1sPerSecond": 4.983333333333333
+  },
+  {
+   "kind": "partner",
+   "limit": 20,
+   "cpuMsPerSecond": 6.036783333333333,
+   "jobs": 5944,
+   "maxRssKb": 13680,
+   "mean": 403.81538485918566,
+   "p50": 403.397379,
+   "p95": 406.233438,
+   "p99": 407.110935,
+   "perSecond": 49.53333333333333,
+   "within1sPerSecond": 49.53333333333333
+  },
+  {
+   "kind": "partner",
+   "limit": 10,
+   "cpuMsPerSecond": 6.649158333333333,
+   "jobs": 5898,
+   "maxRssKb": 14000,
+   "mean": 203.47597367938297,
+   "p50": 203.680968,
+   "p95": 203.969422,
+   "p99": 204.183553,
+   "perSecond": 49.15,
+   "within1sPerSecond": 49.15
+  },
+  {
+   "kind": "partner",
+   "limit": 40,
+   "cpuMsPerSecond": 5.918541666666666,
+   "jobs": 5948,
+   "maxRssKb": 14448,
+   "mean": 806.9719249813388,
+   "p50": 806.927784,
+   "p95": 807.478779,
+   "p99": 807.864372,
+   "perSecond": 49.56666666666667,
+   "within1sPerSecond": 49.56666666666667
+  },
+  {
+   "kind": "partner",
+   "limit": 5,
+   "cpuMsPerSecond": 3.9955833333333333,
+   "jobs": 2970,
+   "maxRssKb": 13296,
+   "mean": 202.0157299915819,
+   "p50": 202.031653,
+   "p95": 202.726333,
+   "p99": 202.884531,
+   "perSecond": 24.75,
+   "within1sPerSecond": 24.75
+  }
+ ]
+}
