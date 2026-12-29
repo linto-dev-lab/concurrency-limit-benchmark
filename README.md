@@ -1,0 +1,41 @@
+# concurrency-limit-benchmark
+
+Can the number of jobs to run at the same time be calculated from two numbers, before trying many values? And what is lost when the limit is set far above it?
+
+## The calculation under test
+
+    limit = jobs the bottleneck can finish per second × time of one job when it runs alone
+
+This is the saturation point of the asymptotic bounds for a closed system (Lazowska et al., *Quantitative System Performance*, 1984, chapter 5). For a program whose own CPUs are the bottleneck it is the same as `CPUs × (1 + wait time / compute time)`.
+
+## What is measured
+
+A fixed number of workers (the limit) repeat one job. Nothing else is in the queue in front of them.
+
+- `cpu-fixed`: call a local server that answers after 90 ms, then compute for about 10 ms. The program has 2 CPUs. Expected ceiling: about 200 per second. Calculated limit: about 20.
+- `cpu-varied`: the same, but the 90 ms is the mean of an exponential distribution.
+- `partner`: almost no computing. The called server takes 160 ms on the way and 40 ms of work, 2 jobs at a time, so it can finish 50 per second. Calculated limit: 10.
+- `postgres`: PostgreSQL 19 with 2 CPUs. One query adds up 40,000 rows that are in memory. The calculated limit is close to 2, the number of CPUs.
+
+The two measured CPUs are on two different physical cores. The local server and the load generator use the remaining CPUs. The server for `partner` and the computing loop are artificial; `postgres` is a real program.
+
+## Decided before measuring
+
+The one-job run of the same machine gives the time of one job and the CPU time per job. From these come the ceiling and the calculated limit. A statement is used only if it holds on every machine.
+
+- **A.** Up to half of the calculated limit, jobs per second grow in proportion to the limit (within 15%).
+- **B.** From about twice the calculated limit, jobs per second are at least 85% of the best value. A fall below that is reported.
+- **C.** From about twice the calculated limit, the time of one job is `limit ÷ ceiling` (within 15%).
+- How close the calculated limit itself comes to the best value is reported, without a criterion.
+
+Two runs of the same condition are included in every kind. Differences smaller than that are not used.
+
+## How it is measured
+
+Each GitHub-hosted runner measures every condition in a shuffled order: 10 seconds of warm-up, then 120 seconds. 5 x64 and 5 arm64 machines. Start the `benchmark` workflow to run it. `python3 summarize.py results/<run>/*.json` prints the tables and every value outside the criteria.
+
+## What this cannot say
+
+- The amount of CPU time per job hardly changes with the limit here. Where jobs fight over the same rows or locks, more jobs make each one more expensive, and the best limit is lower than the calculated one. See `pg-connection-scaling-benchmark`.
+- "Within 1 second" counts jobs that finished in time. No job is cancelled.
+- The machines are virtual machines and the load comes from the same machine.
