@@ -1,9 +1,9 @@
-// node run.mjs --seed 1 --seconds 120 --out results/x.json [--quick]
+// node run.mjs --kind partner --seed 1 --seconds 120 --out results/x.json [--quick]
 import { execFileSync, spawn } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 const arg = (k, d) => { const i = process.argv.indexOf(`--${k}`); return i < 0 ? d : process.argv[i + 1]; };
-const seed = Number(arg("seed", 1)), seconds = Number(arg("seconds", 120)), out = arg("out", "results/local.json"), quick = process.argv.includes("--quick");
+const seed = Number(arg("seed", 1)), seconds = Number(arg("seconds", 120)), out = arg("out", "results/local.json"), quick = process.argv.includes("--quick"), only = arg("kind");
 const IMAGE = process.env.IMAGE;
 const sh = (c, ...a) => execFileSync(c, a, { encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] }).trim();
 let s = seed; const rnd = () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 2 ** 32);
@@ -16,7 +16,7 @@ const mine = `${a[0]},${b[0]}`, rest = topo.map(([c]) => c).filter((c) => c !== 
 
 const LEVELS = { "cpu-fixed": [1, 5, 10, 20, 40, 80, 160, 320], "cpu-varied": [1, 5, 10, 20, 40, 80, 160, 320], partner: [1, 2, 5, 10, 20, 40, 80, 160], postgres: [1, 2, 4, 8, 16, 32, 100] };
 const AGAIN = { "cpu-fixed": 20, "cpu-varied": 20, partner: 10, postgres: 2 };
-const points = Object.entries(LEVELS).flatMap(([kind, ls]) => [...(quick ? ls.filter((_, i) => i % 3 === 0) : ls).map((l) => ({ kind, limit: l })), { kind, limit: AGAIN[kind], again: true }]);
+const points = Object.entries(LEVELS).filter(([kind]) => !only || kind === only).flatMap(([kind, ls]) => [...(quick ? ls.filter((_, i) => i % 3 === 0) : ls).map((l) => ({ kind, limit: l })), { kind, limit: AGAIN[kind], again: true }]);
 
 const server = spawn("taskset", ["-c", rest, "./bench", "server"], { stdio: "inherit" });
 const loops = [1, 2, 3, 4, 5].map(() => Number(sh("taskset", "-c", mine, "./bench", "calibrate"))).sort((x, y) => x - y)[2];

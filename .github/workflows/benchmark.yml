@@ -14,8 +14,9 @@ jobs:
       matrix:
         os: [ubuntu-24.04, ubuntu-24.04-arm]
         seed: ${{ fromJSON(inputs.seeds) }}
+        kind: [cpu-fixed, cpu-varied, partner, postgres]
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 150
+    timeout-minutes: 60
     env:
       IMAGE: postgres:19.0-alpine@sha256:6b82e2d3451fb17269ec8993e3aaad8e02f8d729c8c207a0a3cb83a3e938b6b8
     steps:
@@ -28,13 +29,14 @@ jobs:
       - run: go vet . && go build -o bench . && docker pull -q "$IMAGE"
       - env:
           SEED: ${{ matrix.seed }}
+          KIND: ${{ matrix.kind }}
           SECONDS_EACH: ${{ inputs.seconds }}
           QUICK: ${{ inputs.quick }}
-          OUT: results/${{ matrix.os }}-${{ matrix.seed }}.json
-        run: node run.mjs --seed "$SEED" --seconds "$SECONDS_EACH" --out "$OUT" $QUICK
+          OUT: results/${{ matrix.os }}-${{ matrix.seed }}-${{ matrix.kind }}.json
+        run: node run.mjs --kind "$KIND" --seed "$SEED" --seconds "$SECONDS_EACH" --out "$OUT" $QUICK
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with: { name: "result-${{ matrix.os }}-${{ matrix.seed }}", path: results/ }
+        with: { name: "result-${{ matrix.os }}-${{ matrix.seed }}-${{ matrix.kind }}", path: results/ }
   summary:
     needs: measure
     if: always()

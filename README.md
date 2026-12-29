@@ -32,7 +32,11 @@ Two runs of the same condition are included in every kind. Differences smaller t
 
 ## How it is measured
 
-Each GitHub-hosted runner measures every condition in a shuffled order: 10 seconds of warm-up, then 120 seconds. 5 x64 and 5 arm64 machines. Start the `benchmark` workflow to run it. `python3 summarize.py results/<run>/*.json` prints the tables and every value outside the criteria.
+Each GitHub-hosted runner measures every limit of one kind in a shuffled order: 10 seconds of warm-up, then 120 seconds. 5 x64 and 5 arm64 machines per kind. Limits are compared within a machine; kinds are not compared with each other. Start the `benchmark` workflow to run it. `python3 summarize.py results/<run>/*.json` prints the tables and every value outside the criteria.
+
+## Changed after the trial run
+
+The trial (10 seconds per condition, not used as evidence) measured all four kinds on one machine. For the main run each kind got its own machine to shorten the wait. The criteria did not change.
 
 ## What this cannot say
 
